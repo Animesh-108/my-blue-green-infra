@@ -1,5 +1,3 @@
-region        = "us-east-1"
-cluster_name  = "blue-green-cluster"
-aws_account_id = "616930584352"
-iam_user_arn   = "arn:aws:iam::616930584352:user/animesh-it-admin"
-environment   = "prod"
+region       = "us-east-1"
+cluster_name = "blue-green-cluster"
+environment  = "prod"

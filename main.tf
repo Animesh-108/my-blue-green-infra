@@ -1,3 +1,19 @@
+terraform {
+  required_version = ">= 1.0"
+
+  required_providers {
+    aws = {
+      source = "hashicorp/aws"
+      # EKS module 19.x emits launch-template blocks that AWS provider 6.x removed.
+      version = "~> 5.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = var.region
+}
+
 data "aws_caller_identity" "current" {}
 
 # -----------------------------

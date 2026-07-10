@@ -87,12 +87,11 @@ No outputs are currently declared.
 
 ## Known issues
 
-- **`prod.tfvars` sets two variables that `variables.tf` does not declare** — `aws_account_id` and `iam_user_arn`. Terraform rejects undeclared variables in a `.tfvars` file, so `terraform apply -var-file=prod.tfvars` fails with *"Value for undeclared variable"*. Either declare them in `variables.tf` or remove them from the `.tfvars`.
-- **A live IAM user ARN and AWS account ID are committed** to `prod.tfvars` in a public repository. Neither is a credential, but both are reconnaissance material that narrows an attacker's search. Move them to `TF_VAR_` environment variables or CI secrets and purge them from history.
+- **An AWS account ID and IAM user ARN remain in this repository's git history.** They were removed from `prod.tfvars` at HEAD, but earlier commits still contain them. Neither is a credential; both are reconnaissance material. Purging them requires rewriting history.
 - **No `aws_auth` role mapping.** Unlike the sibling `my-eks-infra`, nothing maps a CI role into cluster RBAC, so a pipeline cannot reach the API server without additional configuration.
 - **`cluster_endpoint_public_access = true`** puts the Kubernetes API on the internet. Constrain it with `cluster_endpoint_public_access_cidrs`.
 - **State is local.** No `backend` block is configured, so state is neither shared nor locked. Configure an S3 backend with DynamoDB locking before more than one person runs `apply`.
-- **No `required_version` or provider version constraint** at the root, so a future AWS provider major release can break `init` without warning.
+- **The AWS provider is pinned to `~> 5.0`** because EKS module 19.21.0 emits `elastic_gpu_specifications` and `elastic_inference_accelerator` launch-template blocks that provider 6.x removed. Upgrading the provider requires first upgrading the EKS module to v20+, which also means migrating cluster access from the `aws-auth` ConfigMap to Access Entries.
 
 ---
 
