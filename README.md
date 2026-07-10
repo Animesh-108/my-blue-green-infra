@@ -81,7 +81,15 @@ terraform destroy -var-file=prod.tfvars
 | `cluster_name` | `string` | `blue-green-cluster` | EKS cluster name; also prefixes the VPC |
 | `environment` | `string` | `prod` | Applied as an `Environment` tag on the cluster |
 
-No outputs are currently declared.
+## Outputs
+
+| Output | Description |
+|---|---|
+| `cluster_name` | EKS cluster name |
+| `cluster_endpoint` | EKS API server endpoint |
+| `cluster_oidc_issuer_url` | OIDC issuer URL, needed to bind IAM roles to service accounts (IRSA) |
+| `vpc_id` | ID of the VPC hosting the cluster |
+| `ecr_repository_urls` | Map of `frontend` / `backend` / `db_init` push targets |
 
 ---
 
